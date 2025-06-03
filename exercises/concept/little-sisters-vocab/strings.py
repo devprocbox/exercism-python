@@ -8,11 +8,12 @@ def add_prefix_un(word):
     :return: str - of root word prepended with 'un'.
     """
 
-    pass
+    return 'un' + word
 
 
 def make_word_groups(vocab_words):
-    """Transform a list containing a prefix and words into a string with the prefix followed by the words with prefix prepended.
+    """Transform a list containing a prefix and words into a string with the prefix 
+    followed by the words with prefix prepended.
 
     :param vocab_words: list - of vocabulary words with prefix in first index.
     :return: str - of prefix followed by vocabulary words with
@@ -25,8 +26,9 @@ def make_word_groups(vocab_words):
     For example: list('en', 'close', 'joy', 'lighten'),
     produces the following string: 'en :: enclose :: enjoy :: enlighten'.
     """
-
-    pass
+    separator = ' :: '
+    vocab = separator.join(vocab_words[0] + x for x in vocab_words[1:])
+    return vocab_words[0] + separator + vocab
 
 
 def remove_suffix_ness(word):
@@ -37,8 +39,10 @@ def remove_suffix_ness(word):
 
     For example: "heaviness" becomes "heavy", but "sadness" becomes "sad".
     """
-
-    pass
+    result = word[:-4]
+    if result[-1:] == 'i':
+        result = result[:-1] + 'y'
+    return result
 
 
 def adjective_to_verb(sentence, index):
@@ -50,5 +54,7 @@ def adjective_to_verb(sentence, index):
 
     For example, ("It got dark as the sun set.", 2) becomes "darken".
     """
-
-    pass
+    adj = sentence.split()[index]
+    if adj[-1] == '.':
+        adj = adj[:-1]
+    return adj + 'en'
