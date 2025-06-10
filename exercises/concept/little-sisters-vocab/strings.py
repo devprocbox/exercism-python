@@ -27,7 +27,7 @@ def make_word_groups(vocab_words):
     produces the following string: 'en :: enclose :: enjoy :: enlighten'.
     """
     separator = ' :: '
-    vocab = separator.join(vocab_words[0] + x for x in vocab_words[1:])
+    vocab = separator.join(vocab_words[0] + vocab_word for vocab_word in vocab_words[1:])
     return vocab_words[0] + separator + vocab
 
 
