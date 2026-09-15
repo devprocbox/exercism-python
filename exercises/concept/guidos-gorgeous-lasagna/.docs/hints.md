@@ -24,7 +24,8 @@
 
 - You need to define a [function][defining functions] with a single parameter representing the number of layers.
 - Use the [mathematical operator for multiplication][numbers] to multiply values.
-- You could define an extra _constant_ for the time in minutes per layer rather than using a "magic number" in your code.
+- You can define a PREPARATION_TIME _constant_ for the time in minutes per layer rather than using a ["magic
+  number"][magic-numbers] in your code.
 - This function should [return a value][return].
 
 ## 4. Calculate total elapsed cooking time (prep + bake) in minutes
@@ -37,14 +38,18 @@
 ## 5. Update the recipe with notes
 
 - Clearly [commenting][comments] and [documenting][docstrings] your code according to [PEP257][pep257] is always recommended.
+- Some examples of Google-style docstrings can be found in the Sphinx documentation for the [napoleon module][napoleon].
 
 [assignment]: https://docs.python.org/3/reference/simple_stmts.html#grammar-token-assignment-stmt
 [comments]: https://realpython.com/python-comments-guide/
 [constants]: https://stackoverflow.com/a/2682752
 [defining functions]: https://docs.python.org/3/tutorial/controlflow.html#defining-functions
 [docstrings]: https://docs.python.org/3/tutorial/controlflow.html#tut-docstrings
+[magic-numbers]: https://en.wikipedia.org/wiki/Magic_number_(programming)
 [naming]: https://realpython.com/python-variables/
+[napoleon]: https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html#module-sphinx.ext.napoleon
 [numbers]: https://docs.python.org/3/tutorial/introduction.html#numbers
+[pep8]: https://www.python.org/dev/peps/pep-0008/
 [pep257]: https://www.python.org/dev/peps/pep-0257/
 [python as a calculator]: https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator
 [return]: https://docs.python.org/3/reference/simple_stmts.html#return

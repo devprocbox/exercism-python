@@ -50,10 +50,16 @@ Assume each layer takes 2 minutes to prepare.
 ```
 
 
-## 4. Calculate total elapsed cooking time (prep + bake) in minutes
+## 4. Calculate total elapsed time (prepping + baking) in minutes
 
-Define the `elapsed_time_in_minutes()` function that takes two parameters as arguments: `number_of_layers` (_the number of layers added to the lasagna_) and `elapsed_bake_time` (_the number of minutes the lasagna has been baking in the oven_).
-This function should return the total number of minutes you have been cooking, or the sum of your preparation time and the time the lasagna has already spent baking in the oven.
+Define the `elapsed_time_in_minutes()` function that takes two parameters as arguments:
+
+- `number_of_layers` (_the number of layers added to the lasagna_)
+- `elapsed_bake_time` (_the number of minutes the lasagna has spent baking in the oven already_).
+
+This function should return the total minutes you have been in the kitchen cooking — your preparation time layering +
+the time the lasagna has spent baking in the oven.
+
 
 ```python
 >>> def elapsed_time_in_minutes(number_of_layers, elapsed_bake_time):
@@ -72,14 +78,18 @@ Go back through the recipe, adding "notes" in the form of [function docstrings][
 ```python
 def elapsed_time_in_minutes(number_of_layers, elapsed_bake_time):
     """Calculate the elapsed cooking time.
+    
+    Parameters:
+        number_of_layers (int): The number of layers in the lasagna.
+        elapsed_bake_time (int): Time the lasagna has been baking in the oven.
+    
+    Returns:
+        int: The total time elapsed (in minutes) preparing and baking.
 
-    :param number_of_layers: int - the number of layers in the lasagna.
-    :param elapsed_bake_time: int - elapsed cooking time.
-    :return: int - total time elapsed (in minutes) preparing and cooking.
-
-    This function takes two integers representing the number of lasagna layers and the
-    time already spent baking and calculates the total elapsed minutes spent cooking the
-    lasagna.
+    This function takes two integers representing the number of lasagna 
+    layers and the time already spent baking the lasagna. It calculates 
+    the total elapsed minutes spent cooking (preparing + baking).
+    
     """
 ```
 

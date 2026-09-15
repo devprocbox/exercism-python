@@ -4,8 +4,11 @@
 def add_prefix_un(word):
     """Take the given word and add the 'un' prefix.
 
-    :param word: str - containing the root word.
-    :return: str - of root word prepended with 'un'.
+    Parameters:
+        word (str): The root word.
+
+    Returns:
+        str: Root word prepended with 'un'.
     """
 
     return 'un' + word
@@ -19,12 +22,13 @@ def make_word_groups(vocab_words):
     :return: str - of prefix followed by vocabulary words with
             prefix applied.
 
-    This function takes a `vocab_words` list and returns a string
-    with the prefix and the words with prefix applied, separated
-     by ' :: '.
+    This function takes a `vocab_words` list of strings and returns a string
+    with the prefix and the words with prefix applied, separated by ' :: '.
 
-    For example: list('en', 'close', 'joy', 'lighten'),
-    produces the following string: 'en :: enclose :: enjoy :: enlighten'.
+    Examples:
+        >>> list('en', 'close', 'joy', 'lighten')
+        'en :: enclose :: enjoy :: enlighten'.
+
     """
     separator = ' :: '
     vocab = separator.join(vocab_words[0] + vocab_word for vocab_word in vocab_words[1:])
@@ -34,8 +38,11 @@ def make_word_groups(vocab_words):
 def remove_suffix_ness(word):
     """Remove the suffix from the word while keeping spelling in mind.
 
-    :param word: str - of word to remove suffix from.
-    :return: str - of word with suffix removed & spelling adjusted.
+    Parameters:
+        word (str): Word to remove suffix from.
+
+    Returns:
+        str: Word with suffix removed & spelling adjusted.
 
     For example: "heaviness" becomes "heavy", but "sadness" becomes "sad".
     """
@@ -48,11 +55,20 @@ def remove_suffix_ness(word):
 def adjective_to_verb(sentence, index):
     """Change the adjective within the sentence to a verb.
 
-    :param sentence: str - that uses the word in sentence.
-    :param index: int - index of the word to remove and transform.
-    :return: str - word that changes the extracted adjective to a verb.
+    Parameters:
+        sentence (str): The word used in a sentence as an adjective.
+        index (int): Index of the adjective to remove and transform.
 
-    For example, ("It got dark as the sun set.", 2) becomes "darken".
+    Returns:
+        str: The extracted adjective in verb form.
+
+    Examples:
+        >>> adjective_to_verb('It got dark as the sun set.', 2)
+        'darken'
+
+        >>> adjective_to_verb('The ink stains her fingers black.', -1)
+        'blacken'
+
     """
     adj = sentence.split()[index]
     if adj[-1] == '.':

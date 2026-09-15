@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/wordy/canonical-data.json
-# File last updated on 2025-02-15
+# File last updated on 2026-05-22
 
 import unittest
 
@@ -13,8 +13,20 @@ class WordyTest(unittest.TestCase):
     def test_just_a_number(self):
         self.assertEqual(answer("What is 5?"), 5)
 
+    def test_just_a_zero(self):
+        self.assertEqual(answer("What is 0?"), 0)
+
+    def test_just_a_negative_number(self):
+        self.assertEqual(answer("What is -123?"), -123)
+
     def test_addition(self):
         self.assertEqual(answer("What is 1 plus 1?"), 2)
+
+    def test_addition_with_a_left_hand_zero(self):
+        self.assertEqual(answer("What is 0 plus 2?"), 2)
+
+    def test_addition_with_a_right_hand_zero(self):
+        self.assertEqual(answer("What is 3 plus 0?"), 3)
 
     def test_more_addition(self):
         self.assertEqual(answer("What is 53 plus 2?"), 55)
@@ -98,6 +110,17 @@ class WordyTest(unittest.TestCase):
         self.assertEqual(err.exception.args[0], "syntax error")
 
     # Additional tests for this track
+
+    def test_4_number_question(self):
+        self.assertEqual(answer("What is 1 plus -10 multiplied by 3 minus 4?"), -31)
+
+    def test_4_number_question_with_zero(self):
+        self.assertEqual(answer("What is 12 minus 0 divided by 6 plus 5?"), 7)
+
+    def test_5_number_question(self):
+        self.assertEqual(
+            answer("What is 3 multiplied by 6 minus 2 divided by 4 plus 11?"), 15
+        )
 
     def test_missing_operation(self):
         with self.assertRaises(ValueError) as err:
