@@ -1,2 +1,6 @@
+"""Hello world"""
+
+
 def hello():
-    return 'Goodbye, Mars!'
+    """This method returns greeting message"""
+    return "Hello, World!"
